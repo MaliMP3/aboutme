@@ -1,13 +1,18 @@
 import { motion } from "framer-motion";
 import { Settings } from "lucide-react";
+import { useNavigate } from "@tanstack/react-router";
 import { Widget } from "./Widget";
 
 export function ProjectCard({ delay = 0 }: { delay?: number }) {
+  const navigate = useNavigate();
+  const goToProjects = () => navigate({ to: "/projects" });
+
   return (
     <Widget
       delay={delay}
       className="relative col-span-12 row-span-1 overflow-hidden p-5 text-black md:col-span-3 md:row-span-3"
       style={{ background: "linear-gradient(135deg, #c4b5fd 0%, #a78bfa 60%, #8b5cf6 100%)" }}
+      onClick={goToProjects}
     >
       {/* Decorative concentric circles */}
       <div className="pointer-events-none absolute -right-10 -top-6 h-64 w-64 rounded-full bg-white/30 blur-2xl" />
@@ -35,6 +40,10 @@ export function ProjectCard({ delay = 0 }: { delay?: number }) {
       <motion.button
         whileHover={{ scale: 1.05, boxShadow: "0 0 20px rgba(0,0,0,0.4)" }}
         whileTap={{ scale: 0.95 }}
+        onClick={(event) => {
+          event.stopPropagation();
+          goToProjects();
+        }}
         className="absolute bottom-5 left-5 flex items-center gap-2 rounded-full bg-black/90 py-1.5 pl-1 pr-3 text-xs font-medium text-white"
       >
         <span className="h-5 w-8 rounded-full bg-white/15" />

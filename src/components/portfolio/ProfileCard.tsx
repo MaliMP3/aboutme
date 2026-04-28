@@ -7,10 +7,11 @@ const builds = ["APIs.", "CLIs.", "Tools.", "Apps.", "Bots."];
 
 export function ProfileCard({ delay = 0 }: { delay?: number }) {
   const [idx, setIdx] = useState(0);
-  const [now, setNow] = useState(new Date());
+  const [now, setNow] = useState<Date | null>(null);
 
   useEffect(() => {
     const t = setInterval(() => setIdx((i) => (i + 1) % builds.length), 2400);
+    setNow(new Date());
     const c = setInterval(() => setNow(new Date()), 1000);
     return () => {
       clearInterval(t);
@@ -18,14 +19,16 @@ export function ProfileCard({ delay = 0 }: { delay?: number }) {
     };
   }, []);
 
-  const ts = now.toLocaleString("pt-BR", {
-    day: "2-digit",
-    month: "2-digit",
-    year: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
-    second: "2-digit",
-  });
+  const ts = now
+    ? now.toLocaleString("pt-BR", {
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+      })
+    : "--/--/----, --:--:--";
 
   return (
     <Widget delay={delay} className="col-span-12 row-span-1 p-6 md:col-span-6 md:row-span-2">
@@ -43,8 +46,8 @@ export function ProfileCard({ delay = 0 }: { delay?: number }) {
               <span className="pulse-dot absolute -bottom-0.5 -right-0.5 block h-3 w-3 rounded-full bg-red-500 ring-2 ring-[#0b0b0f]" />
             </div>
             <div>
-              <h3 className="text-lg font-bold">Zywl</h3>
-              <p className="font-mono text-sm text-muted-foreground">@lucsp.lima</p>
+              <h3 className="text-lg font-bold">Malí</h3>
+              <p className="font-mono text-sm text-muted-foreground">@malignoMP3              </p>
             </div>
           </div>
           <span className="font-mono text-xs text-muted-foreground">夜</span>
@@ -69,7 +72,7 @@ export function ProfileCard({ delay = 0 }: { delay?: number }) {
             </span>
           </h4>
           <p className="mt-2 text-sm text-muted-foreground">
-            Hello! I&apos;m Lucas, a software developer based in São Paulo, Brazil.
+            Hello! I&apos;m Caio, a software developer based in São Paulo, Brazil.
           </p>
         </div>
 

@@ -10,13 +10,13 @@ import { AboutCard } from "@/components/portfolio/AboutCard";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Zywl — Software Developer Portfolio" },
+      { title: "MalíMP3 — Software Developer Portfolio" },
       {
         name: "description",
         content:
-          "Lucas (Zywl) — Full Stack Developer based in São Paulo. React, Next.js, Java, Kotlin, Rust. Available for work.",
+          "Lucas (MalíMP3) — Full Stack Developer based in São Paulo. Python, Django, React, React Native, Next.js, Nest. Available for work.",
       },
-      { property: "og:title", content: "Zywl — Software Developer" },
+      { property: "og:title", content: "MalíMP3 — Software Developer" },
       { property: "og:description", content: "Modern dark widget portfolio." },
     ],
   }),
@@ -25,11 +25,11 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   return (
-    <main className="relative min-h-screen w-full">
+    <main className="relative h-screen w-full overflow-hidden">
       <Background />
-      <div className="mx-auto max-w-6xl px-4 py-10 md:py-16">
-        <h1 className="sr-only">Zywl — Lucas Lima Portfolio</h1>
-        <div className="grid grid-cols-12 gap-3 auto-rows-[120px]">
+      <div className="mx-auto h-full max-w-6xl px-4 py-4 md:py-6">
+        <h1 className="sr-only">MalíMP3 — Caio Gabriel Portfolio</h1>
+        <div className="grid h-[calc(100vh-7.5rem)] grid-cols-12 gap-3 auto-rows-[minmax(0,_1fr)]">
           <TechStack delay={0.05} />
           <ProfileCard delay={0.15} />
           <SocialLinks delay={0.25} />
@@ -37,7 +37,7 @@ function Index() {
           <ProjectCard delay={0.45} />
           <AboutCard delay={0.55} />
         </div>
-        <p className="mt-10 text-center font-mono text-xs text-muted-foreground/60">
+        <p className="mt-3 text-center font-mono text-xs text-muted-foreground/60 md:mt-4">
           built with intent · framer motion · tailwind
         </p>
       </div>

@@ -4,25 +4,29 @@ import { Widget } from "./Widget";
 const sections = [
   {
     title: "Frontend:",
-    items: ["React", "Nextjs", "TypeScript", "Shadcn", "SCSS", "Tailwindcss", "Framer Motion", "Recoil", "Tanstack Query"],
+    items: ["React", "Angular", "Next.js", "Typescript", "Tailwind", "Vite", "Redux", "GSAP", "Framer Motion"],
   },
   {
     title: "Backend:",
-    items: ["Java", "Kotlin", "Meteor.js", "Node.js", "Rust", "PHP", "Spring Boot", "Python", "Gradle", "NPM"],
+    items: ["Python", "Django", "Flask", "Nest.js", "Java", "Spring Boot"],
   },
-  { title: "Db & Services:", items: ["MongoDB", "Docker"] },
+  { title: "Db & Services:", items: ["PostgreSQL", "MySQL", "Prisma", "Docker"] 
+  },
+  {title: "Mobile:", 
+    items: ["React Native", "Expo", "Swift", "Kotlin", "Fastlane"]},
 ];
 
 export function TechStack({ delay = 0 }: { delay?: number }) {
   return (
     <Widget delay={delay} className="col-span-12 row-span-1 p-6 md:col-span-3 md:row-span-5">
+      <div className="flex h-full min-h-0 flex-col">
       <div className="mb-5 font-mono text-3xl text-white/80">{"{ }"}</div>
       <h2 className="mb-8 text-3xl font-bold leading-[0.95] tracking-tight md:text-4xl">
         TECH
         <br />
         STACK
       </h2>
-      <div className="space-y-5">
+      <div className="white-scrollbar min-h-0 flex-1 space-y-5 overflow-y-auto pr-2">
         {sections.map((section, sIdx) => (
           <div key={section.title}>
             <p className="mb-2 text-sm text-muted-foreground">{section.title}</p>
@@ -41,6 +45,7 @@ export function TechStack({ delay = 0 }: { delay?: number }) {
             </div>
           </div>
         ))}
+      </div>
       </div>
     </Widget>
   );

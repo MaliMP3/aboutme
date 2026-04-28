@@ -181,6 +181,29 @@
 }
 .pulse-dot { animation: pulse-dot 1.8s ease-out infinite; }
 
+.white-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.9) rgba(255, 255, 255, 0.1);
+}
+
+.white-scrollbar::-webkit-scrollbar {
+  width: 8px;
+}
+
+.white-scrollbar::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+}
+
+.white-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 999px;
+}
+
+.white-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 1);
+}
+
 @keyframes float-blob {
   0%, 100% { transform: translate(0, 0) scale(1); }
   33% { transform: translate(40px, -30px) scale(1.1); }
