@@ -94,7 +94,29 @@
     color: var(--color-foreground);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
+  }
+
+  @media (max-width: 767px) {
+    html {
+      height: auto;
+      overflow-x: clip;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    body {
+      height: auto;
+      min-height: 100%;
+      overflow-x: clip;
+      overflow-y: visible;
+      overscroll-behavior-y: none;
+    }
+  }
+
+  @media (min-width: 768px) {
+    html, body {
+      height: 100%;
+      overflow: hidden;
+    }
   }
 }
 
@@ -112,16 +134,22 @@
       box-shadow 300ms ease,
       border-color 300ms ease,
       background 300ms ease;
-    cursor: grab;
+    cursor: default;
   }
-  .glass-card:hover {
-    transform: translateY(-2px) scale(1.015);
-    border-color: var(--glass-border-hover);
-    box-shadow: var(--glass-shadow-hover);
-    background: rgba(255, 255, 255, 0.05);
-  }
-  .glass-card:active {
-    cursor: grabbing;
+
+  @media (hover: hover) and (pointer: fine) {
+    .glass-card {
+      cursor: grab;
+    }
+    .glass-card:hover {
+      transform: translateY(-2px) scale(1.015);
+      border-color: var(--glass-border-hover);
+      box-shadow: var(--glass-shadow-hover);
+      background: rgba(255, 255, 255, 0.05);
+    }
+    .glass-card:active {
+      cursor: grabbing;
+    }
   }
 
   .chip {

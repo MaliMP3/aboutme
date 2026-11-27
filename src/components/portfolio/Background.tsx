@@ -13,15 +13,15 @@ export function Background() {
       <div className="absolute inset-0 grid-bg opacity-60" />
       {/* Animated blobs */}
       <div
-        className="animate-blob absolute -left-32 top-1/4 h-[420px] w-[420px] rounded-full opacity-30 blur-3xl"
+        className="animate-blob absolute -left-32 top-1/4 h-[280px] w-[280px] rounded-full opacity-25 blur-3xl md:h-[420px] md:w-[420px] md:opacity-30"
         style={{ background: "radial-gradient(circle, #7c3aed, transparent 70%)" }}
       />
       <div
-        className="animate-blob absolute right-0 top-1/2 h-[380px] w-[380px] rounded-full opacity-20 blur-3xl"
+        className="animate-blob absolute right-0 top-1/2 h-[240px] w-[240px] rounded-full opacity-15 blur-3xl md:h-[380px] md:w-[380px] md:opacity-20"
         style={{ background: "radial-gradient(circle, #38bdf8, transparent 70%)", animationDelay: "-6s" }}
       />
       <div
-        className="animate-blob absolute -bottom-20 left-1/3 h-[300px] w-[300px] rounded-full opacity-20 blur-3xl"
+        className="animate-blob absolute -bottom-20 left-1/3 h-[200px] w-[200px] rounded-full opacity-15 blur-3xl md:h-[300px] md:w-[300px] md:opacity-20"
         style={{ background: "radial-gradient(circle, #ec4899, transparent 70%)", animationDelay: "-12s" }}
       />
       {/* Vignette */}

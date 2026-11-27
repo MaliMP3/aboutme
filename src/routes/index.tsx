@@ -2,22 +2,23 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Background } from "@/components/portfolio/Background";
 import { TechStack } from "@/components/portfolio/TechStack";
 import { ProfileCard } from "@/components/portfolio/ProfileCard";
-import { DailyTools } from "@/components/portfolio/DailyTools";
+import { Experiences } from "@/components/portfolio/Experiences";
 import { SocialLinks } from "@/components/portfolio/SocialLinks";
 import { ProjectCard } from "@/components/portfolio/ProjectCard";
 import { AboutCard } from "@/components/portfolio/AboutCard";
+import { LanguageSwitcher } from "@/components/portfolio/LanguageSwitcher";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "MalíMP3 — Software Developer Portfolio" },
+      { title: "MalíMP3" },
       {
         name: "description",
         content:
-          "Lucas (MalíMP3) — Full Stack Developer based in São Paulo. Python, Django, React, React Native, Next.js, Nest. Available for work.",
+          "Caio Gabriel (MalíMP3) — Full Stack Developer based in São Paulo. Python, Django, React, React Native, Next.js, Nest. Available for work.",
       },
-      { property: "og:title", content: "MalíMP3 — Software Developer" },
-      { property: "og:description", content: "Modern dark widget portfolio." },
+      { property: "og:title", content: "MalíMP3" },
+      { property: "og:description", content: "Caio Gabriel — Full Stack Developer. Portfolio." },
     ],
   }),
   component: Index,
@@ -25,21 +26,23 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   return (
-    <main className="relative h-screen w-full overflow-hidden">
+    <main className="relative w-full md:h-dvh md:overflow-hidden">
       <Background />
-      <div className="mx-auto h-full max-w-6xl px-4 py-4 md:py-6">
+      <div className="mx-auto w-full max-w-6xl px-3 pb-[max(2rem,env(safe-area-inset-bottom))] pt-[calc(3.75rem+env(safe-area-inset-top,0px))] md:h-full md:px-4 md:py-6 md:pb-6 md:pt-6">
         <h1 className="sr-only">MalíMP3 — Caio Gabriel Portfolio</h1>
-        <div className="grid h-[calc(100vh-7.5rem)] grid-cols-12 gap-3 auto-rows-[minmax(0,_1fr)]">
+        <div className="grid grid-cols-12 gap-3 auto-rows-auto md:h-[calc(100dvh-6rem)] md:auto-rows-[minmax(0,_1fr)]">
           <TechStack delay={0.05} />
           <ProfileCard delay={0.15} />
           <SocialLinks delay={0.25} />
-          <DailyTools delay={0.35} />
-          <ProjectCard delay={0.45} />
+          <Experiences delay={0.35} />
+          <div className="order-5 col-span-12 flex flex-col gap-2 md:order-none md:col-span-3 md:row-span-3 md:min-h-0">
+            <div className="min-h-[200px] md:min-h-0 md:flex-1">
+              <ProjectCard delay={0.45} />
+            </div>
+            <LanguageSwitcher delay={0.5} />
+          </div>
           <AboutCard delay={0.55} />
         </div>
-        <p className="mt-3 text-center font-mono text-xs text-muted-foreground/60 md:mt-4">
-          built with intent · framer motion · tailwind
-        </p>
       </div>
     </main>
   );
