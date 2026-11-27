@@ -78,7 +78,7 @@ function ThoughtBubbleModal({
         ref={bubbleRef}
         role="dialog"
         aria-modal="true"
-        aria-label={`${experience.role} — ${experience.company}`}
+        aria-label={`${experience.role} - ${experience.company}`}
         onClick={(e) => e.stopPropagation()}
         className="relative mb-[max(0.5rem,env(safe-area-inset-bottom))] w-full max-w-lg sm:mb-8"
       >

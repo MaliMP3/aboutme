@@ -37,13 +37,13 @@ export const Route = createRootRoute({
       {
         name: "description",
         content:
-          "Caio Gabriel (MalíMP3) — Full Stack Developer based in São Paulo. Python, Django, React, React Native, Next.js, Nest. Available for work.",
+          "Caio Gabriel (MalíMP3) - Full Stack Developer based in São Paulo. Python, Django, React, React Native, Next.js, Nest. Available for work.",
       },
       { name: "author", content: "MalíMP3" },
       { property: "og:title", content: "MalíMP3" },
       {
         property: "og:description",
-        content: "Caio Gabriel — Full Stack Developer. Portfolio.",
+        content: "Caio Gabriel - Full Stack Developer. Portfolio.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

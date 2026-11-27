@@ -15,10 +15,10 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Caio Gabriel (MalíMP3) — Full Stack Developer based in São Paulo. Python, Django, React, React Native, Next.js, Nest. Available for work.",
+          "Caio Gabriel (MalíMP3) - Full Stack Developer based in São Paulo. Python, Django, React, React Native, Next.js, Nest. Available for work.",
       },
       { property: "og:title", content: "MalíMP3" },
-      { property: "og:description", content: "Caio Gabriel — Full Stack Developer. Portfolio." },
+      { property: "og:description", content: "Caio Gabriel - Full Stack Developer. Portfolio." },
     ],
   }),
   component: Index,
@@ -29,7 +29,7 @@ function Index() {
     <main className="relative w-full md:h-dvh md:overflow-hidden">
       <Background />
       <div className="mx-auto w-full max-w-6xl px-3 pb-[max(2rem,env(safe-area-inset-bottom))] pt-[calc(3.75rem+env(safe-area-inset-top,0px))] md:h-full md:px-4 md:py-6 md:pb-6 md:pt-6">
-        <h1 className="sr-only">MalíMP3 — Caio Gabriel Portfolio</h1>
+        <h1 className="sr-only">MalíMP3 - Caio Gabriel Portfolio</h1>
         <div className="grid grid-cols-12 gap-3 auto-rows-auto md:h-[calc(100dvh-6rem)] md:auto-rows-[minmax(0,_1fr)]">
           <TechStack delay={0.05} />
           <ProfileCard delay={0.15} />

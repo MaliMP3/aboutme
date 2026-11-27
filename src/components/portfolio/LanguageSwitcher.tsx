@@ -13,7 +13,7 @@ export function LanguageSwitcher({ delay = 0 }: { delay?: number }) {
 
   return (
     <>
-      {/* Mobile — floating glass segmented control */}
+      {/* Mobile - floating glass segmented control */}
       <motion.div
         initial={{ opacity: 0, y: -10, scale: 0.96 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -72,7 +72,7 @@ export function LanguageSwitcher({ delay = 0 }: { delay?: number }) {
         </div>
       </motion.div>
 
-      {/* Desktop — card in grid */}
+      {/* Desktop - card in grid */}
       <motion.div
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
