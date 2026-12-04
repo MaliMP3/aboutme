@@ -2,6 +2,7 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import { useLanguage } from "@/i18n/LanguageContext";
 import type { ExperienceCopy } from "@/i18n/translations";
 import { Widget } from "./Widget";
@@ -82,67 +83,71 @@ function ThoughtBubbleModal({
         onClick={(e) => e.stopPropagation()}
         className="relative mb-[max(0.5rem,env(safe-area-inset-bottom))] w-full max-w-lg sm:mb-8"
       >
-        <div className="relative max-h-[min(85dvh,720px)] overflow-y-auto rounded-[1.5rem] border border-white/15 bg-[#121218]/95 p-4 shadow-[0_30px_80px_rgba(0,0,0,0.55)] sm:rounded-[2rem] sm:p-5 md:p-6">
-          <div className="pointer-events-none absolute -left-3 top-10 h-16 w-16 rounded-full bg-violet-500/20 blur-2xl" />
-          <div className="pointer-events-none absolute -right-4 bottom-8 h-20 w-20 rounded-full bg-fuchsia-400/15 blur-2xl" />
+        <div className="relative max-h-[min(85dvh,720px)] overflow-hidden rounded-[1.5rem] border border-white/15 bg-[#121218]/95 shadow-[0_30px_80px_rgba(0,0,0,0.55)] sm:rounded-[2rem]">
+          <ScrollArea className="h-[min(85dvh,720px)]" viewportClassName="[&>div]:!block">
+            <div className="relative p-4 sm:p-5 md:p-6">
+              <div className="pointer-events-none absolute -left-3 top-10 h-16 w-16 rounded-full bg-violet-500/20 blur-2xl" />
+              <div className="pointer-events-none absolute -right-4 bottom-8 h-20 w-20 rounded-full bg-fuchsia-400/15 blur-2xl" />
 
-          <div className="tb-line mb-4 flex items-start justify-between gap-3">
-            <div className="min-w-0">
-              <h3 className="text-lg font-bold tracking-tight text-white sm:text-xl md:text-2xl">{experience.role}</h3>
-              <p className="mt-1 font-mono text-xs text-white/55">
-                {experience.company}
-                <span className="mx-1.5 text-white/20">·</span>
-                {experience.period}
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={closeWithAnim}
-              className="shrink-0 rounded-full border border-white/15 bg-white/5 px-2.5 py-1 font-mono text-[10px] text-white/70 transition hover:bg-white/10 hover:text-white"
-            >
-              esc
-            </button>
-          </div>
-
-          <div className="tb-line mb-4 flex flex-wrap gap-1.5">
-            <span className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 font-mono text-[10px] text-white/75">
-              {experience.location}
-            </span>
-            <span className="rounded-full border border-violet-400/25 bg-violet-500/10 px-2.5 py-1 font-mono text-[10px] text-violet-200">
-              {experience.mode}
-            </span>
-            <span className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 font-mono text-[10px] text-white/75">
-              {experience.type}
-            </span>
-          </div>
-
-          <p className="tb-line text-sm leading-relaxed text-white/70">{experience.description}</p>
-
-          <div className="tb-line mt-5">
-            <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.22em] text-white/35">{labels.functions}</p>
-            <ul className="space-y-1.5">
-              {experience.functions.map((fn) => (
-                <li key={fn} className="flex gap-2 text-[13px] text-white/75">
-                  <span className="mt-[7px] size-1 shrink-0 rounded-full bg-violet-400/80" />
-                  <span>{fn}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="tb-line mt-5">
-            <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.22em] text-white/35">{labels.tech}</p>
-            <div className="flex flex-wrap gap-1.5">
-              {experience.stack.map((tech) => (
-                <span
-                  key={tech}
-                  className="rounded-md border border-white/10 bg-black/35 px-2 py-1 font-mono text-[11px] text-white/80"
+              <div className="tb-line mb-4 flex items-start justify-between gap-3">
+                <div className="min-w-0">
+                  <h3 className="text-lg font-bold tracking-tight text-white sm:text-xl md:text-2xl">{experience.role}</h3>
+                  <p className="mt-1 font-mono text-xs text-white/55">
+                    {experience.company}
+                    <span className="mx-1.5 text-white/20">·</span>
+                    {experience.period}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={closeWithAnim}
+                  className="shrink-0 rounded-full border border-white/15 bg-white/5 px-2.5 py-1 font-mono text-[10px] text-white/70 transition hover:bg-white/10 hover:text-white"
                 >
-                  {tech}
+                  esc
+                </button>
+              </div>
+
+              <div className="tb-line mb-4 flex flex-wrap gap-1.5">
+                <span className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 font-mono text-[10px] text-white/75">
+                  {experience.location}
                 </span>
-              ))}
+                <span className="rounded-full border border-violet-400/25 bg-violet-500/10 px-2.5 py-1 font-mono text-[10px] text-violet-200">
+                  {experience.mode}
+                </span>
+                <span className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 font-mono text-[10px] text-white/75">
+                  {experience.type}
+                </span>
+              </div>
+
+              <p className="tb-line text-sm leading-relaxed text-white/70">{experience.description}</p>
+
+              <div className="tb-line mt-5">
+                <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.22em] text-white/35">{labels.functions}</p>
+                <ul className="space-y-1.5">
+                  {experience.functions.map((fn) => (
+                    <li key={fn} className="flex gap-2 text-[13px] text-white/75">
+                      <span className="mt-[7px] size-1 shrink-0 rounded-full bg-violet-400/80" />
+                      <span>{fn}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="tb-line mt-5">
+                <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.22em] text-white/35">{labels.tech}</p>
+                <div className="flex flex-wrap gap-1.5">
+                  {experience.stack.map((tech) => (
+                    <span
+                      key={tech}
+                      className="rounded-md border border-white/10 bg-black/35 px-2 py-1 font-mono text-[11px] text-white/80"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </div>
             </div>
-          </div>
+          </ScrollArea>
         </div>
 
         <div className="absolute -bottom-7 left-10 hidden items-end gap-2 sm:flex">
@@ -172,7 +177,6 @@ export function Experiences({ delay = 0 }: { delay?: number }) {
       gsap.set(items, { opacity: 0, y: 18, filter: "blur(6px)" });
       gsap.set(".xp-rail-fill", { scaleY: 0, transformOrigin: "top center" });
       gsap.set(".xp-heading-line", { scaleX: 0, transformOrigin: "left center" });
-      gsap.set(".xp-body", { height: 0, opacity: 0 });
 
       const tl = gsap.timeline({ delay: delay + 0.15, defaults: { ease: "power3.out" } });
       tl.to(".xp-heading-line", { scaleX: 1, duration: 0.7 })
@@ -207,37 +211,15 @@ export function Experiences({ delay = 0 }: { delay?: number }) {
       items.forEach((el) => {
         const id = el.dataset.id;
         const isActive = hoveredId === id;
-        const body = el.querySelector<HTMLElement>(".xp-body");
         const glow = el.querySelector<HTMLElement>(".xp-glow");
         const marker = el.querySelector<HTMLElement>(".xp-marker");
 
         gsap.to(el, {
-          opacity: hoveredId && !isActive ? 0.4 : 1,
+          opacity: hoveredId && !isActive ? 0.55 : 1,
           duration: 0.3,
           ease: "power2.out",
           overwrite: "auto",
         });
-
-        if (body) {
-          if (isActive) {
-            const full = Math.min(body.scrollHeight || 44, 52);
-            gsap.to(body, {
-              height: full,
-              opacity: 1,
-              duration: 0.35,
-              ease: "power3.out",
-              overwrite: "auto",
-            });
-          } else {
-            gsap.to(body, {
-              height: 0,
-              opacity: 0,
-              duration: 0.25,
-              ease: "power2.inOut",
-              overwrite: "auto",
-            });
-          }
-        }
 
         if (glow) {
           gsap.to(glow, { opacity: isActive ? 1 : 0, duration: 0.28, overwrite: "auto" });
@@ -281,10 +263,10 @@ export function Experiences({ delay = 0 }: { delay?: number }) {
           <div className="xp-orb pointer-events-none absolute -right-8 -top-10 h-36 w-36 rounded-full bg-violet-500/15 blur-3xl" />
           <div className="xp-orb pointer-events-none absolute -bottom-12 left-8 h-28 w-28 rounded-full bg-fuchsia-400/10 blur-3xl" />
 
-          <div className="relative mb-3 shrink-0">
-            <h2 className="text-[1.75rem] font-bold leading-[0.95] tracking-tight sm:text-2xl md:text-[42px]">
+          <div className="relative mb-2.5 shrink-0">
+            <h2 className="text-[1.75rem] font-bold leading-[1.05] tracking-tight sm:text-2xl md:text-[42px]">
               {t.experience.titleBold}
-              <span className="font-light text-muted-foreground">{t.experience.titleLight}</span>
+              <span className="font-light text-white/72">{t.experience.titleLight}</span>
             </h2>
             <div className="xp-heading-line mt-2 h-px w-28 bg-gradient-to-r from-violet-400/80 to-transparent" />
           </div>
@@ -297,55 +279,68 @@ export function Experiences({ delay = 0 }: { delay?: number }) {
               />
             </div>
 
-            <div className="white-scrollbar flex flex-col gap-0.5 py-0.5 md:h-full md:overflow-y-auto md:pr-1">
-              {experiences.map((xp) => (
-                <article
-                  key={xp.id}
-                  data-id={xp.id}
-                  className={`xp-item group relative cursor-pointer rounded-xl border py-2.5 pl-9 pr-3 outline-none transition-[border-color,background] duration-300 md:py-2 ${
-                    hoveredId === xp.id
-                      ? "border-white/10 bg-white/[0.04]"
-                      : "border-transparent hover:border-white/10 hover:bg-white/[0.03]"
-                  }`}
-                  onMouseEnter={() => setHoveredId(xp.id)}
-                  onMouseLeave={() => setHoveredId((current) => (current === xp.id ? null : current))}
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setSelectedId(xp.id);
-                  }}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
+            <ScrollArea className="h-full" viewportClassName="[&>div]:!block md:h-full">
+              <div className="flex flex-col justify-between gap-1 py-0.5 pr-2 md:min-h-full">
+                {experiences.map((xp) => (
+                  <article
+                    key={xp.id}
+                    data-id={xp.id}
+                    className={`xp-item group relative cursor-pointer rounded-xl border py-2.5 pl-9 pr-3 outline-none transition-[border-color,background] duration-300 md:flex-1 md:py-2 ${
+                      hoveredId === xp.id
+                        ? "border-white/10 bg-white/[0.04]"
+                        : "border-transparent hover:border-white/10 hover:bg-white/[0.03]"
+                    }`}
+                    onMouseEnter={() => setHoveredId(xp.id)}
+                    onMouseLeave={() => setHoveredId((current) => (current === xp.id ? null : current))}
+                    onClick={(e) => {
+                      e.stopPropagation();
                       setSelectedId(xp.id);
-                    }
-                  }}
-                  tabIndex={0}
-                  role="button"
-                  aria-label={`${t.experience.openDetails} ${xp.role}`}
-                >
-                  <span className="xp-glow pointer-events-none absolute inset-0 rounded-xl bg-gradient-to-r from-violet-500/10 via-transparent to-transparent opacity-0" />
-                  <span className="xp-marker absolute left-[7px] top-[18px] size-2 rounded-full bg-white/35 ring-4 ring-[#0b0b0f]" />
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        setSelectedId(xp.id);
+                      }
+                    }}
+                    tabIndex={0}
+                    role="button"
+                    aria-label={`${t.experience.openDetails} ${xp.role}`}
+                  >
+                    <span className="xp-glow pointer-events-none absolute inset-0 rounded-xl bg-gradient-to-r from-violet-500/10 via-transparent to-transparent opacity-0" />
+                    <span className="xp-marker absolute left-[7px] top-[18px] size-2 rounded-full bg-white/35 ring-4 ring-[#0b0b0f]" />
 
-                  <div className="relative flex items-start justify-between gap-3">
-                    <div className="min-w-0">
-                      <p className="truncate text-sm font-semibold text-white/95 md:text-[15px]">{xp.role}</p>
-                      <p className="mt-0.5 truncate font-mono text-[11px] text-muted-foreground">
-                        {xp.company}
-                        <span className="mx-1.5 text-white/20">·</span>
-                        {xp.mode}
-                      </p>
+                    <div className="relative flex items-start justify-between gap-3">
+                      <div className="min-w-0">
+                        <p className="truncate text-sm font-semibold text-white/95 md:text-[15px]">{xp.role}</p>
+                        <p className="mt-0.5 truncate font-mono text-[11px] text-white/55">
+                          {xp.company}
+                          <span className="mx-1.5 text-white/20">·</span>
+                          {xp.mode}
+                        </p>
+                      </div>
+                      <span className="shrink-0 whitespace-nowrap font-mono text-[10px] text-violet-300/80">{xp.period}</span>
                     </div>
-                    <span className="shrink-0 whitespace-nowrap font-mono text-[10px] text-violet-300/80">{xp.period}</span>
-                  </div>
 
-                  <div className="xp-body relative overflow-hidden">
-                    <p className="pt-1.5 text-[11px] leading-snug text-white/60">{xp.preview}</p>
-                  </div>
-                </article>
-              ))}
-            </div>
+                    <div className="relative mt-1.5 flex flex-wrap gap-1">
+                      {xp.stack.slice(0, 6).map((tech) => (
+                        <span
+                          key={tech}
+                          className="rounded border border-white/10 bg-black/30 px-1.5 py-0.5 font-mono text-[9px] text-white/70"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                      {xp.stack.length > 6 && (
+                        <span className="rounded border border-violet-400/20 bg-violet-500/10 px-1.5 py-0.5 font-mono text-[9px] text-violet-200/90">
+                          +{xp.stack.length - 6}
+                        </span>
+                      )}
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </ScrollArea>
           </div>
-
         </div>
       </Widget>
 

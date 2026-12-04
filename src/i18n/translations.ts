@@ -108,9 +108,9 @@ export type Dictionary = {
 
 const techItems = {
   frontend: ["React", "Angular", "Next.js", "Typescript", "Tailwind", "Vite", "Redux", "GSAP", "Framer Motion"],
-  backend: ["Python", "Django", "Flask", "Nest.js", "Java", "Spring Boot"],
-  db: ["PostgreSQL", "MySQL", "Prisma", "Docker"],
-  mobile: ["React Native", "Expo", "Swift", "Kotlin", "Fastlane"],
+  backend: ["Python", "Django", "Flask", "Nest.js", "Java", "Spring Boot", "C#", ".NET"],
+  db: ["PostgreSQL", "MySQL", "Prisma", "Docker", "AWS S3", "EC2", "AWS Glue", "Athena"],
+  mobile: ["React Native", "Expo", "Swift", "Kotlin", "Flutter", "Fastlane"],
 };
 
 const projectMeta = {
@@ -178,8 +178,8 @@ export const translations: Record<Locale, Dictionary> = {
     },
     experience: {
       eyebrow: "trajetória",
-      titleBold: "EXP",
-      titleLight: "ERIÊNCIA",
+      titleBold: "EX",
+      titleLight: "PERIÊNCIA",
       rolesLabel: "cargos",
       hint: "passe o mouse · clique abre o balão",
       bubbleLabel: "balão de ideias",
@@ -214,7 +214,7 @@ export const translations: Record<Locale, Dictionary> = {
           type: "PJ · Temporário",
           location: "São Paulo, BR",
           mode: "Remoto",
-          stack: ["Django", "React", "Java", "Spring Boot", "PostgreSQL", "AWS", "Azure", "Docker"],
+          stack: ["Django", "React", "Java", "Spring Boot", "C#", ".NET", "PostgreSQL", "AWS", "Azure", "Docker"],
           preview: "Arquitetura, entrega e scraping em projetos multi-setor.",
           description:
             "Atuei como PJ definindo arquitetura, escopo e entrega de projetos para vários setores - do desenvolvimento aos testes e deploy.",
@@ -233,7 +233,7 @@ export const translations: Record<Locale, Dictionary> = {
           type: "Integral",
           location: "Sorocaba, SP",
           mode: "Remoto",
-          stack: ["Node.js", "NestJS", "Django", "Spring Boot", "React", "Next.js", "React Native", "Angular", "PostgreSQL", "MySQL", "MongoDB", "AWS", "Azure", "Docker"],
+          stack: ["Node.js", "NestJS", "Django", "Spring Boot", "C#", ".NET", "React", "Next.js", "React Native", "Angular", "PostgreSQL", "MySQL", "MongoDB", "AWS", "Azure", "Docker"],
           preview: "Software house multi-stack em projetos white-label.",
           description:
             "Entrei como júnior/pleno em software house e desenvolvi na stack de cada cliente - bancário, administrativo, turismo, pagamentos, saúde e mais.",
@@ -252,7 +252,7 @@ export const translations: Record<Locale, Dictionary> = {
           type: "Estágio",
           location: "Campinas, SP",
           mode: "Presencial",
-          stack: ["Python", "Flask", "Angular", "C#", ".NET", "Java", "Spring Boot", "PostgreSQL", "AWS", "Azure", "Docker", "Kubernetes", "Rancher"],
+          stack: ["C#", ".NET", "Python", "Flask", "Angular", "Java", "Spring Boot", "PostgreSQL", "AWS", "Azure", "Docker", "Kubernetes", "Rancher"],
           preview: "Apps industriais internos · ~130 apps LATAM.",
           description:
             "Desenvolvi apps internos para fábrica e escritório a partir de dados industriais - estoque de matéria-prima, relatórios e priorização de manutenção. Administrei cerca de 130 apps na LATAM.",
@@ -271,7 +271,7 @@ export const translations: Record<Locale, Dictionary> = {
           type: "Autônomo",
           location: "Brasil",
           mode: "Remoto",
-          stack: ["Full Stack", "Docker"],
+          stack: ["Java", "Spring Boot", "Python", "Django", "Flask", "C#", ".NET", "PostgreSQL", "MySQL", "React", "Angular"],
           preview: "Destaque: sistema Emcale (terceirizada Desktop).",
           description:
             "Atuo como autônomo desde jul. 2022. Projeto destaque: sistema Emcale, da terceirizada Desktop - gestão de funcionários, técnicos e ordens de serviço. O sistema está offline após mudança de gerência.",
@@ -396,8 +396,8 @@ export const translations: Record<Locale, Dictionary> = {
     },
     experience: {
       eyebrow: "career path",
-      titleBold: "EXP",
-      titleLight: "ERIENCE",
+      titleBold: "EX",
+      titleLight: "PERIENCE",
       rolesLabel: "roles",
       hint: "hover preview · click opens bubble",
       bubbleLabel: "thought bubble",
@@ -432,7 +432,7 @@ export const translations: Record<Locale, Dictionary> = {
           type: "Contract · Temporary",
           location: "São Paulo, BR",
           mode: "Remote",
-          stack: ["Django", "React", "Java", "Spring Boot", "PostgreSQL", "AWS", "Azure", "Docker"],
+          stack: ["Django", "React", "Java", "Spring Boot", "C#", ".NET", "PostgreSQL", "AWS", "Azure", "Docker"],
           preview: "Architecture, delivery, and scraping across clients.",
           description:
             "Worked as a contractor defining architecture, scope, and delivery for multi-sector projects - from build and tests to deploy.",
@@ -451,7 +451,7 @@ export const translations: Record<Locale, Dictionary> = {
           type: "Full-time",
           location: "Sorocaba, SP",
           mode: "Remote",
-          stack: ["Node.js", "NestJS", "Django", "Spring Boot", "React", "Next.js", "React Native", "Angular", "PostgreSQL", "MySQL", "MongoDB", "AWS", "Azure", "Docker"],
+          stack: ["Node.js", "NestJS", "Django", "Spring Boot", "C#", ".NET", "React", "Next.js", "React Native", "Angular", "PostgreSQL", "MySQL", "MongoDB", "AWS", "Azure", "Docker"],
           preview: "Multi-stack software house · white-label projects.",
           description:
             "Joined as junior/mid in a software house and shipped in whatever stack each client needed - banking, admin, tourism, payments, healthcare, and more.",
@@ -470,7 +470,7 @@ export const translations: Record<Locale, Dictionary> = {
           type: "Internship",
           location: "Campinas, SP",
           mode: "On-site",
-          stack: ["Python", "Flask", "Angular", "C#", ".NET", "Java", "Spring Boot", "PostgreSQL", "AWS", "Azure", "Docker", "Kubernetes", "Rancher"],
+          stack: ["C#", ".NET", "Python", "Flask", "Angular", "Java", "Spring Boot", "PostgreSQL", "AWS", "Azure", "Docker", "Kubernetes", "Rancher"],
           preview: "Internal industrial apps · ~130 LATAM apps.",
           description:
             "Built internal apps for factory and office from industrial machine data - raw material levels, production reports, and maintenance prioritization. Managed about 130 apps across LATAM.",
@@ -489,7 +489,7 @@ export const translations: Record<Locale, Dictionary> = {
           type: "Freelance",
           location: "Brazil",
           mode: "Remote",
-          stack: ["Full Stack", "Docker"],
+          stack: ["Java", "Spring Boot", "Python", "Django", "Flask", "C#", ".NET", "PostgreSQL", "MySQL", "React", "Angular"],
           preview: "Highlight: Emcale system (Desktop contractor).",
           description:
             "I've been freelancing since Jul 2022. Highlight project: Emcale, for Desktop's contractor - employee, technician, and work-order management. The system is offline after a management change.",
@@ -614,8 +614,8 @@ export const translations: Record<Locale, Dictionary> = {
     },
     experience: {
       eyebrow: "trayectoria",
-      titleBold: "EXP",
-      titleLight: "ERIENCIA",
+      titleBold: "EX",
+      titleLight: "PERIENCIA",
       rolesLabel: "roles",
       hint: "pasa el mouse · clic abre la burbuja",
       bubbleLabel: "burbuja de ideas",
@@ -650,7 +650,7 @@ export const translations: Record<Locale, Dictionary> = {
           type: "PJ · Temporal",
           location: "São Paulo, BR",
           mode: "Remoto",
-          stack: ["Django", "React", "Java", "Spring Boot", "PostgreSQL", "AWS", "Azure", "Docker"],
+          stack: ["Django", "React", "Java", "Spring Boot", "C#", ".NET", "PostgreSQL", "AWS", "Azure", "Docker"],
           preview: "Arquitectura, entrega y scraping en proyectos multi-sector.",
           description:
             "Actué como PJ definiendo arquitectura, alcance y entrega de proyectos para varios sectores - del desarrollo a tests y deploy.",
@@ -669,7 +669,7 @@ export const translations: Record<Locale, Dictionary> = {
           type: "Tiempo completo",
           location: "Sorocaba, SP",
           mode: "Remoto",
-          stack: ["Node.js", "NestJS", "Django", "Spring Boot", "React", "Next.js", "React Native", "Angular", "PostgreSQL", "MySQL", "MongoDB", "AWS", "Azure", "Docker"],
+          stack: ["Node.js", "NestJS", "Django", "Spring Boot", "C#", ".NET", "React", "Next.js", "React Native", "Angular", "PostgreSQL", "MySQL", "MongoDB", "AWS", "Azure", "Docker"],
           preview: "Software house multi-stack en proyectos white-label.",
           description:
             "Entré como júnior/pleno en una software house y desarrollé en el stack de cada cliente - banca, administración, turismo, pagos, salud y más.",
@@ -688,7 +688,7 @@ export const translations: Record<Locale, Dictionary> = {
           type: "Prácticas",
           location: "Campinas, SP",
           mode: "Presencial",
-          stack: ["Python", "Flask", "Angular", "C#", ".NET", "Java", "Spring Boot", "PostgreSQL", "AWS", "Azure", "Docker", "Kubernetes", "Rancher"],
+          stack: ["C#", ".NET", "Python", "Flask", "Angular", "Java", "Spring Boot", "PostgreSQL", "AWS", "Azure", "Docker", "Kubernetes", "Rancher"],
           preview: "Apps industriales internas · ~130 apps LATAM.",
           description:
             "Desarrollé apps internas para fábrica y oficina a partir de datos industriales - materia prima, reportes y priorización de mantenimiento. Administré cerca de 130 apps en LATAM.",
@@ -707,7 +707,7 @@ export const translations: Record<Locale, Dictionary> = {
           type: "Autónomo",
           location: "Brasil",
           mode: "Remoto",
-          stack: ["Full Stack", "Docker"],
+          stack: ["Java", "Spring Boot", "Python", "Django", "Flask", "C#", ".NET", "PostgreSQL", "MySQL", "React", "Angular"],
           preview: "Destacado: sistema Emcale (tercerizada Desktop).",
           description:
             "Trabajo como autónomo desde jul. 2022. Proyecto destacado: sistema Emcale, de la tercerizada Desktop - gestión de empleados, técnicos y órdenes de servicio. El sistema está offline tras un cambio de gerencia.",

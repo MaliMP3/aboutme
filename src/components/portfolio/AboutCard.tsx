@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import { useLanguage } from "@/i18n/LanguageContext";
 import { Widget } from "./Widget";
 
@@ -35,7 +36,8 @@ export function AboutCard({ delay = 0 }: { delay?: number }) {
       <div className="flex h-full min-h-0 flex-col">
         <p className="mb-3 shrink-0 text-xs font-bold tracking-widest text-white/80">{t.about.title}</p>
 
-        <ul className="white-scrollbar divide-y divide-white/10 md:min-h-0 md:flex-1 md:overflow-y-auto md:pr-1">
+        <ScrollArea className="min-h-0 flex-1" viewportClassName="[&>div]:!block">
+        <ul className="divide-y divide-white/10 pr-2">
           {rows.map((row, i) => {
             const className =
               "group flex w-full items-center justify-between gap-2 py-2.5 text-left transition-transform hover:translate-x-1";
@@ -77,6 +79,7 @@ export function AboutCard({ delay = 0 }: { delay?: number }) {
             );
           })}
         </ul>
+        </ScrollArea>
       </div>
     </Widget>
   );

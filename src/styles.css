@@ -209,27 +209,28 @@
 }
 .pulse-dot { animation: pulse-dot 1.8s ease-out infinite; }
 
+/* Fallback when ScrollArea is not used: thin, fade-in native bar */
 .white-scrollbar {
   scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.9) rgba(255, 255, 255, 0.1);
+  scrollbar-color: rgba(196, 181, 253, 0.45) transparent;
 }
 
 .white-scrollbar::-webkit-scrollbar {
-  width: 8px;
+  width: 4px;
+  height: 4px;
 }
 
 .white-scrollbar::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 999px;
+  background: transparent;
 }
 
 .white-scrollbar::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.18);
   border-radius: 999px;
 }
 
 .white-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 1);
+  background: rgba(196, 181, 253, 0.55);
 }
 
 @keyframes float-blob {

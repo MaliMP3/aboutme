@@ -3,8 +3,10 @@ import gsap from "gsap";
 import { Github, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import { showcaseProjects } from "@/data/showcaseProjects";
 import { useLanguage } from "@/i18n/LanguageContext";
+import { ShrimpShellDemo } from "./ShrimpShellDemo";
 
 gsap.registerPlugin(useGSAP);
 
@@ -28,6 +30,7 @@ export function ProjectsModal({ open, onClose }: ProjectsModalProps) {
   );
   const project = showcaseProjects[activeIndex] ?? showcaseProjects[0];
   const copy = project?.copy[locale];
+  const isShrimp = project?.kind === "shrimp-shell";
 
   useEffect(() => {
     if (!open) return;
@@ -35,13 +38,15 @@ export function ProjectsModal({ open, onClose }: ProjectsModalProps) {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
       if (!project) return;
-      if (e.key === "ArrowRight") {
-        e.preventDefault();
-        setImageIndex((i) => (i + 1) % project.images.length);
-      }
-      if (e.key === "ArrowLeft") {
-        e.preventDefault();
-        setImageIndex((i) => (i - 1 + project.images.length) % project.images.length);
+      if (!isShrimp && project.images.length > 0) {
+        if (e.key === "ArrowRight") {
+          e.preventDefault();
+          setImageIndex((i) => (i + 1) % project.images.length);
+        }
+        if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          setImageIndex((i) => (i - 1 + project.images.length) % project.images.length);
+        }
       }
       if (e.key === "ArrowDown" && showcaseProjects.length > 1) {
         e.preventDefault();
@@ -62,7 +67,7 @@ export function ProjectsModal({ open, onClose }: ProjectsModalProps) {
       window.removeEventListener("keydown", onKey);
       document.body.style.overflow = prevOverflow;
     };
-  }, [open, onClose, project, activeIndex]);
+  }, [open, onClose, project, activeIndex, isShrimp]);
 
   useEffect(() => {
     setImageIndex(0);
@@ -107,14 +112,14 @@ export function ProjectsModal({ open, onClose }: ProjectsModalProps) {
 
   useGSAP(
     () => {
-      if (!open || !mediaRef.current) return;
+      if (!open || !mediaRef.current || isShrimp) return;
       gsap.fromTo(
         mediaRef.current.querySelector("img"),
         { opacity: 0.25, y: 8 },
         { opacity: 1, y: 0, duration: 0.32, ease: "power2.out" },
       );
     },
-    { dependencies: [imageIndex, open, activeId] },
+    { dependencies: [imageIndex, open, activeId, isShrimp] },
   );
 
   if (!open || !project || !copy) return null;
@@ -195,92 +200,115 @@ export function ProjectsModal({ open, onClose }: ProjectsModalProps) {
             </div>
           </aside>
 
-          <section className="white-scrollbar grid min-h-0 gap-3 overflow-y-auto p-3 md:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] md:grid-rows-1 md:gap-4 md:overflow-hidden md:p-4 lg:p-5">
-            <div className="flex shrink-0 flex-col gap-2 md:min-h-0 md:flex-1">
-              <div
-                ref={mediaRef}
-                className="pm-media relative flex h-[32vh] items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-black/50 sm:h-[36vh] md:h-auto md:min-h-0 md:flex-1"
-              >
-                <img
-                  key={`${project.id}-${project.images[imageIndex]}`}
-                  src={project.images[imageIndex]}
-                  alt={`${copy.name} screenshot ${imageIndex + 1}`}
-                  className="max-h-full max-w-full object-contain"
-                />
-              </div>
-
-              <div className="pm-block flex shrink-0 gap-1.5 overflow-x-auto pb-0.5">
-                {project.images.map((src, i) => (
-                  <button
-                    key={src}
-                    type="button"
-                    onClick={() => setImageIndex(i)}
-                    className={`shrink-0 overflow-hidden rounded-md border transition ${
-                      imageIndex === i
-                        ? "border-cyan-300/55 opacity-100"
-                        : "border-white/10 opacity-55 hover:opacity-90"
-                    }`}
+          {isShrimp ? (
+            <section className="pm-media min-h-0 overflow-hidden p-3 md:p-4 lg:p-5">
+              <ShrimpShellDemo
+                key={project.id}
+                accent={project.accent}
+                name={copy.name}
+                category={copy.category}
+                highlight={copy.highlight}
+                github={project.github}
+                githubLabel={t.projects.github}
+              />
+            </section>
+          ) : (
+            <ScrollArea
+              className="min-h-0 md:h-full"
+              viewportClassName="[&>div]:!block md:h-full [&>div]:md:h-full"
+            >
+              <section className="grid min-h-0 gap-3 p-3 md:h-full md:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] md:grid-rows-1 md:gap-4 md:overflow-hidden md:p-4 lg:p-5">
+                <div className="flex shrink-0 flex-col gap-2 md:min-h-0 md:flex-1">
+                  <div
+                    ref={mediaRef}
+                    className="pm-media relative flex h-[32vh] items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-black/50 sm:h-[36vh] md:h-auto md:min-h-0 md:flex-1"
                   >
-                    <img src={src} alt="" className="h-8 w-12 object-cover object-top sm:h-9 sm:w-14 md:h-10 md:w-16" />
-                  </button>
-                ))}
-              </div>
-            </div>
+                    <img
+                      key={`${project.id}-${project.images[imageIndex]}`}
+                      src={project.images[imageIndex]}
+                      alt={`${copy.name} screenshot ${imageIndex + 1}`}
+                      className="max-h-full max-w-full object-contain"
+                    />
+                  </div>
 
-            <div className="flex min-h-0 flex-col justify-between gap-3 pb-[max(0.5rem,env(safe-area-inset-bottom))] md:overflow-hidden md:pb-0">
-              <div className="space-y-2.5 md:min-h-0 md:overflow-y-auto">
-                <div className="pm-block">
-                  <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-white/45">{copy.category}</p>
-                  <h3 className="mt-1 text-xl font-bold text-white md:text-2xl lg:text-3xl">{copy.name}</h3>
-                  <p className="mt-1 font-mono text-[11px]" style={{ color: project.accent }}>
-                    {copy.highlight}
-                  </p>
-                </div>
-
-                <p className="pm-block text-[13px] leading-relaxed text-white/70 md:text-sm">{copy.description}</p>
-
-                <ul className="pm-block space-y-1">
-                  {copy.features.map((feature) => (
-                    <li key={feature} className="flex gap-2 text-[12px] text-white/75 md:text-[13px]">
-                      <span
-                        className="mt-[6px] size-1.5 shrink-0 rounded-full"
-                        style={{ background: project.accent }}
-                      />
-                      <span>{feature}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                <div className="pm-block">
-                  <p className="mb-1.5 font-mono text-[10px] uppercase tracking-[0.22em] text-white/35">
-                    {t.projects.stack}
-                  </p>
-                  <div className="flex flex-wrap gap-1">
-                    {project.stack.map((tech) => (
-                      <span
-                        key={tech}
-                        className="rounded-md border border-white/10 bg-white/[0.04] px-1.5 py-0.5 font-mono text-[10px] text-white/80"
+                  <div className="pm-block flex shrink-0 gap-1.5 overflow-x-auto pb-0.5">
+                    {project.images.map((src, i) => (
+                      <button
+                        key={src}
+                        type="button"
+                        onClick={() => setImageIndex(i)}
+                        className={`shrink-0 overflow-hidden rounded-md border transition ${
+                          imageIndex === i
+                            ? "border-cyan-300/55 opacity-100"
+                            : "border-white/10 opacity-55 hover:opacity-90"
+                        }`}
                       >
-                        {tech}
-                      </span>
+                        <img src={src} alt="" className="h-8 w-12 object-cover object-top sm:h-9 sm:w-14 md:h-10 md:w-16" />
+                      </button>
                     ))}
                   </div>
                 </div>
-              </div>
 
-              <div className="pm-block flex shrink-0">
-                <a
-                  href="https://github.com/MaliMP3/Converts"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-2 text-sm text-white transition hover:bg-white/10 md:py-1.5"
-                >
-                  <Github size={14} />
-                  {t.projects.github}
-                </a>
-              </div>
-            </div>
-          </section>
+                <div className="flex min-h-0 flex-col justify-between gap-3 pb-[max(0.5rem,env(safe-area-inset-bottom))] md:overflow-hidden md:pb-0">
+                  <ScrollArea className="min-h-0 md:flex-1" viewportClassName="[&>div]:!block">
+                    <div className="space-y-2.5 pr-2">
+                      <div className="pm-block">
+                        <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-white/45">{copy.category}</p>
+                        <h3 className="mt-1 text-xl font-bold text-white md:text-2xl lg:text-3xl">{copy.name}</h3>
+                        <p className="mt-1 font-mono text-[11px]" style={{ color: project.accent }}>
+                          {copy.highlight}
+                        </p>
+                      </div>
+
+                      <p className="pm-block text-[13px] leading-relaxed text-white/70 md:text-sm">{copy.description}</p>
+
+                      <ul className="pm-block space-y-1">
+                        {copy.features.map((feature) => (
+                          <li key={feature} className="flex gap-2 text-[12px] text-white/75 md:text-[13px]">
+                            <span
+                              className="mt-[6px] size-1.5 shrink-0 rounded-full"
+                              style={{ background: project.accent }}
+                            />
+                            <span>{feature}</span>
+                          </li>
+                        ))}
+                      </ul>
+
+                      <div className="pm-block">
+                        <p className="mb-1.5 font-mono text-[10px] uppercase tracking-[0.22em] text-white/35">
+                          {t.projects.stack}
+                        </p>
+                        <div className="flex flex-wrap gap-1">
+                          {project.stack.map((tech) => (
+                            <span
+                              key={tech}
+                              className="rounded-md border border-white/10 bg-white/[0.04] px-1.5 py-0.5 font-mono text-[10px] text-white/80"
+                            >
+                              {tech}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  </ScrollArea>
+
+                  <div className="pm-block flex shrink-0">
+                    {project.github && (
+                      <a
+                        href={project.github}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-2 text-sm text-white transition hover:bg-white/10 md:py-1.5"
+                      >
+                        <Github size={14} />
+                        {t.projects.github}
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </section>
+            </ScrollArea>
+          )}
         </div>
       </div>
     </div>,
