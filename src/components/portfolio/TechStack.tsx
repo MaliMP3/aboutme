@@ -7,7 +7,7 @@ export function TechStack({ delay = 0 }: { delay?: number }) {
   const { t } = useLanguage();
 
   return (
-    <Widget delay={delay} className="order-4 col-span-12 p-5 md:order-none md:col-span-3 md:row-span-5 md:min-h-0 md:p-6">
+    <Widget delay={delay} className="order-4 col-span-12 p-5 md:order-none md:col-span-3 md:row-span-7 md:min-h-0 md:p-6">
       <div className="flex h-full min-h-0 flex-col">
         <div className="mb-3 font-mono text-2xl text-white/80 md:mb-5 md:text-3xl">{"{ }"}</div>
         <h2 className="mb-4 shrink-0 text-3xl font-bold leading-[0.95] tracking-tight md:mb-8 md:text-4xl">

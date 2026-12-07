@@ -114,7 +114,7 @@ export function ProjectsModal({ open, onClose }: ProjectsModalProps) {
     () => {
       if (!open || !mediaRef.current || isShrimp) return;
       gsap.fromTo(
-        mediaRef.current.querySelector("img"),
+        mediaRef.current.querySelector("img.pm-shot"),
         { opacity: 0.25, y: 8 },
         { opacity: 1, y: 0, duration: 0.32, ease: "power2.out" },
       );
@@ -217,17 +217,31 @@ export function ProjectsModal({ open, onClose }: ProjectsModalProps) {
               className="min-h-0 md:h-full"
               viewportClassName="[&>div]:!block md:h-full [&>div]:md:h-full"
             >
-              <section className="grid min-h-0 gap-3 p-3 md:h-full md:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] md:grid-rows-1 md:gap-4 md:overflow-hidden md:p-4 lg:p-5">
+              <section className="grid min-h-0 gap-3 p-3 md:h-full md:grid-cols-[minmax(0,1.35fr)_minmax(0,0.85fr)] md:grid-rows-1 md:gap-4 md:overflow-hidden md:p-4 lg:p-5">
                 <div className="flex shrink-0 flex-col gap-2 md:min-h-0 md:flex-1">
                   <div
                     ref={mediaRef}
-                    className="pm-media relative flex h-[32vh] items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-black/50 sm:h-[36vh] md:h-auto md:min-h-0 md:flex-1"
+                    className="pm-media relative mx-auto flex aspect-square w-full max-w-[min(100%,58vh)] items-center justify-center overflow-hidden rounded-2xl border border-white/10 bg-[#0c0c14] sm:max-w-[min(100%,64vh)] md:mx-0 md:aspect-auto md:h-auto md:max-w-none md:min-h-0 md:flex-1"
+                    style={{ backgroundColor: `${project.accent}12` }}
                   >
+                    <img
+                      key={`bg-${project.id}-${project.images[imageIndex]}`}
+                      src={project.images[imageIndex]}
+                      alt=""
+                      aria-hidden
+                      className="pointer-events-none absolute inset-0 h-full w-full scale-125 object-cover opacity-45 blur-2xl"
+                    />
+                    <div
+                      className="pointer-events-none absolute inset-0 opacity-60"
+                      style={{
+                        background: `radial-gradient(ellipse at center, transparent 35%, #0a0a10 100%)`,
+                      }}
+                    />
                     <img
                       key={`${project.id}-${project.images[imageIndex]}`}
                       src={project.images[imageIndex]}
                       alt={`${copy.name} screenshot ${imageIndex + 1}`}
-                      className="max-h-full max-w-full object-contain"
+                      className="pm-shot relative z-[1] max-h-full max-w-full object-contain drop-shadow-[0_12px_40px_rgba(0,0,0,0.45)]"
                     />
                   </div>
 

@@ -83,71 +83,69 @@ function ThoughtBubbleModal({
         onClick={(e) => e.stopPropagation()}
         className="relative mb-[max(0.5rem,env(safe-area-inset-bottom))] w-full max-w-lg sm:mb-8"
       >
-        <div className="relative max-h-[min(85dvh,720px)] overflow-hidden rounded-[1.5rem] border border-white/15 bg-[#121218]/95 shadow-[0_30px_80px_rgba(0,0,0,0.55)] sm:rounded-[2rem]">
-          <ScrollArea className="h-[min(85dvh,720px)]" viewportClassName="[&>div]:!block">
-            <div className="relative p-4 sm:p-5 md:p-6">
-              <div className="pointer-events-none absolute -left-3 top-10 h-16 w-16 rounded-full bg-violet-500/20 blur-2xl" />
-              <div className="pointer-events-none absolute -right-4 bottom-8 h-20 w-20 rounded-full bg-fuchsia-400/15 blur-2xl" />
+        <div className="relative h-fit max-h-[min(85dvh,720px)] overflow-x-hidden overflow-y-auto overscroll-contain rounded-[1.5rem] border border-white/15 bg-[#121218]/95 shadow-[0_30px_80px_rgba(0,0,0,0.55)] sm:rounded-[2rem]">
+          <div className="relative p-4 sm:p-5 md:px-6 md:pt-6 md:pb-5">
+            <div className="pointer-events-none absolute left-0 top-10 h-16 w-16 rounded-full bg-violet-500/20 blur-2xl" />
+            <div className="pointer-events-none absolute bottom-8 right-0 h-20 w-20 rounded-full bg-fuchsia-400/15 blur-2xl" />
 
-              <div className="tb-line mb-4 flex items-start justify-between gap-3">
-                <div className="min-w-0">
-                  <h3 className="text-lg font-bold tracking-tight text-white sm:text-xl md:text-2xl">{experience.role}</h3>
-                  <p className="mt-1 font-mono text-xs text-white/55">
-                    {experience.company}
-                    <span className="mx-1.5 text-white/20">·</span>
-                    {experience.period}
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  onClick={closeWithAnim}
-                  className="shrink-0 rounded-full border border-white/15 bg-white/5 px-2.5 py-1 font-mono text-[10px] text-white/70 transition hover:bg-white/10 hover:text-white"
-                >
-                  esc
-                </button>
+            <div className="tb-line mb-3 flex items-start justify-between gap-3 sm:mb-4">
+              <div className="min-w-0">
+                <h3 className="text-lg font-bold tracking-tight text-white sm:text-xl md:text-2xl">{experience.role}</h3>
+                <p className="mt-1 font-mono text-xs text-white/55">
+                  {experience.company}
+                  <span className="mx-1.5 text-white/20">·</span>
+                  {experience.period}
+                </p>
               </div>
+              <button
+                type="button"
+                onClick={closeWithAnim}
+                className="shrink-0 rounded-full border border-white/15 bg-white/5 px-2.5 py-1 font-mono text-[10px] text-white/70 transition hover:bg-white/10 hover:text-white"
+              >
+                esc
+              </button>
+            </div>
 
-              <div className="tb-line mb-4 flex flex-wrap gap-1.5">
-                <span className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 font-mono text-[10px] text-white/75">
-                  {experience.location}
-                </span>
-                <span className="rounded-full border border-violet-400/25 bg-violet-500/10 px-2.5 py-1 font-mono text-[10px] text-violet-200">
-                  {experience.mode}
-                </span>
-                <span className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 font-mono text-[10px] text-white/75">
-                  {experience.type}
-                </span>
-              </div>
+            <div className="tb-line mb-3 flex flex-wrap gap-1.5 sm:mb-4">
+              <span className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 font-mono text-[10px] text-white/75">
+                {experience.location}
+              </span>
+              <span className="rounded-full border border-violet-400/25 bg-violet-500/10 px-2.5 py-1 font-mono text-[10px] text-violet-200">
+                {experience.mode}
+              </span>
+              <span className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 font-mono text-[10px] text-white/75">
+                {experience.type}
+              </span>
+            </div>
 
-              <p className="tb-line text-sm leading-relaxed text-white/70">{experience.description}</p>
+            <p className="tb-line text-sm leading-relaxed text-white/70">{experience.description}</p>
 
-              <div className="tb-line mt-5">
-                <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.22em] text-white/35">{labels.functions}</p>
-                <ul className="space-y-1.5">
-                  {experience.functions.map((fn) => (
-                    <li key={fn} className="flex gap-2 text-[13px] text-white/75">
-                      <span className="mt-[7px] size-1 shrink-0 rounded-full bg-violet-400/80" />
-                      <span>{fn}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+            <div className="tb-line mt-4">
+              <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.22em] text-white/35">{labels.functions}</p>
+              <ul className="space-y-1.5">
+                {experience.functions.map((fn) => (
+                  <li key={fn} className="flex gap-2 text-[13px] text-white/75">
+                    <span className="mt-[7px] size-1 shrink-0 rounded-full bg-violet-400/80" />
+                    <span>{fn}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
 
-              <div className="tb-line mt-5">
-                <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.22em] text-white/35">{labels.tech}</p>
-                <div className="flex flex-wrap gap-1.5">
-                  {experience.stack.map((tech) => (
-                    <span
-                      key={tech}
-                      className="rounded-md border border-white/10 bg-black/35 px-2 py-1 font-mono text-[11px] text-white/80"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
+            <div className="tb-line mt-4">
+              <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.22em] text-white/35">{labels.tech}</p>
+              <div className="flex flex-wrap gap-1.5">
+                {experience.stack.map((tech) => (
+                  <span
+                    key={tech}
+                    className="rounded-md border border-white/10 bg-black/35 px-2 py-1 font-mono text-[11px] text-white/80"
+                  >
+                    {tech}
+                  </span>
+                ))}
               </div>
             </div>
-          </ScrollArea>
+          </div>
         </div>
 
         <div className="absolute -bottom-7 left-10 hidden items-end gap-2 sm:flex">
@@ -258,7 +256,7 @@ export function Experiences({ delay = 0 }: { delay?: number }) {
 
   return (
     <>
-      <Widget delay={delay} className="order-3 col-span-12 cursor-default p-4 md:order-none md:col-span-6 md:row-span-5 md:min-h-0 md:p-5">
+      <Widget delay={delay} className="order-3 col-span-12 cursor-default p-4 md:order-none md:col-span-6 md:row-span-6 md:min-h-0 md:p-5">
         <div ref={rootRef} className="relative flex h-full min-h-0 flex-col md:overflow-hidden">
           <div className="xp-orb pointer-events-none absolute -right-8 -top-10 h-36 w-36 rounded-full bg-violet-500/15 blur-3xl" />
           <div className="xp-orb pointer-events-none absolute -bottom-12 left-8 h-28 w-28 rounded-full bg-fuchsia-400/10 blur-3xl" />

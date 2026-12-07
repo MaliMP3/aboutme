@@ -18,36 +18,35 @@ export function ProfileCard({ delay = 0 }: { delay?: number }) {
   return (
     <Widget
       delay={delay}
-      className="order-1 col-span-12 min-h-[180px] p-0 [container-type:size] md:order-none md:col-span-6 md:row-span-2 md:h-full md:min-h-0"
+      className="order-1 col-span-12 min-h-[140px] p-0 [container-type:size] md:order-none md:col-span-6 md:row-span-1 md:h-full md:min-h-0"
     >
-      <div className="flex h-full min-h-0 flex-col p-[clamp(0.625rem,11cqh,1.5rem)]">
-        <div className="flex shrink-0 items-center gap-[clamp(0.5rem,8cqh,1rem)]">
-          <div className="shrink-0">
-            <img
-              src={avatar}
-              alt="avatar"
-              width={56}
-              height={56}
-              className="size-[clamp(1.75rem,24cqh,3.5rem)] rounded-full object-cover object-[center_35%] ring-1 ring-white/10"
-            />
-          </div>
+      <div className="relative flex h-full min-h-0 flex-col justify-center gap-2.5 px-4 py-3 sm:gap-3 sm:px-5 sm:py-3.5">
+        <div className="pointer-events-none absolute -right-6 -top-8 h-28 w-28 rounded-full bg-violet-500/10 blur-3xl" />
+
+        <div className="relative flex items-center gap-3">
+          <img
+            src={avatar}
+            alt="avatar"
+            width={48}
+            height={48}
+            className="size-11 shrink-0 rounded-full object-cover object-[center_35%] ring-1 ring-white/15 sm:size-12"
+          />
           <div className="min-w-0 flex-1">
-            <h3 className="truncate text-[clamp(0.85rem,8cqh,1.125rem)] font-bold leading-[clamp(1rem,13cqh,1.75rem)]">
-              Caio Gabriel
-            </h3>
-            <p className="truncate font-mono text-[clamp(0.68rem,6.5cqh,0.875rem)] leading-[clamp(0.85rem,9cqh,1.25rem)] text-muted-foreground">
-              @maliMP3
-            </p>
+            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+              <h3 className="truncate text-base font-bold leading-tight text-white sm:text-lg">Caio Gabriel</h3>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-2 py-0.5 font-mono text-[10px] text-emerald-300">
+                <span className="size-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.8)]" />
+                {t.profile.available.replace(/^●\s*/, "")}
+              </span>
+            </div>
+            <p className="mt-0.5 truncate font-mono text-xs text-white/45">@maliMP3</p>
           </div>
-          <p className="shrink-0 self-center whitespace-nowrap font-mono text-[clamp(0.58rem,5cqh,0.75rem)] text-emerald-400">
-            {t.profile.available}
-          </p>
         </div>
 
-        <div className="mt-[clamp(0.3rem,9cqh,1.25rem)] min-h-0 flex-1">
-          <h4 className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 text-[clamp(0.9rem,9cqh,1.25rem)] font-medium leading-[clamp(1.05rem,13cqh,1.75rem)]">
+        <div className="relative border-t border-white/10 pt-2.5 sm:pt-3">
+          <h4 className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 text-[0.95rem] font-medium leading-snug sm:text-lg">
             {t.profile.buildPrefix}{" "}
-            <span className="relative inline-block min-w-[12em]">
+            <span className="relative inline-block min-w-[11em]">
               <AnimatePresence mode="wait">
                 <motion.span
                   key={`${t.localeTag}-${builds[idx]}`}
@@ -62,9 +61,7 @@ export function ProfileCard({ delay = 0 }: { delay?: number }) {
               </AnimatePresence>
             </span>
           </h4>
-          <p className="mt-[clamp(0.15rem,3.5cqh,0.5rem)] text-[clamp(0.7rem,6.5cqh,0.875rem)] leading-[clamp(0.9rem,9cqh,1.25rem)] text-muted-foreground">
-            {t.profile.bio}
-          </p>
+          <p className="mt-1 text-xs text-white/40 sm:text-[13px]">{t.profile.bio}</p>
         </div>
       </div>
     </Widget>

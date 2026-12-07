@@ -55,9 +55,7 @@ export function SocialLinks({ delay = 0 }: { delay?: number }) {
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: delay + 0.25 + i * 0.05, duration: 0.35 }}
-              whileHover={{ y: -2, borderColor: "rgba(255,255,255,0.28)" }}
-              whileTap={{ scale: 0.98 }}
-              className="group h-fit rounded-lg border border-white/10 bg-white/[0.03] px-2.5 py-2.5 transition-all sm:px-2 sm:py-1.5"
+              className="group h-fit cursor-pointer rounded-lg border border-white/10 bg-white/[0.03] px-2.5 py-2.5 transition-[transform,border-color] duration-100 hover:-translate-y-0.5 hover:border-white/30 active:scale-[0.98] sm:px-2 sm:py-1.5"
               title={label}
             >
               <div className="flex items-center gap-2">
@@ -69,16 +67,14 @@ export function SocialLinks({ delay = 0 }: { delay?: number }) {
             </motion.a>
           ))}
         </div>
-        <div className="mt-1.5 mb-2 flex justify-center">
+        <div className="mt-auto flex justify-center pt-2">
           <motion.button
             type="button"
             onClick={playQuack}
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: delay + 0.45, duration: 0.35 }}
-            whileHover={{ y: -2, borderColor: "rgba(255,255,255,0.28)" }}
-            whileTap={{ scale: 0.98 }}
-            className="group flex h-fit items-center justify-center rounded-lg border border-white/10 bg-white/[0.03] px-2 py-1.5 transition-all"
+            className="group flex h-fit cursor-pointer items-center justify-center rounded-lg border border-white/10 bg-white/[0.03] px-2 py-1.5 transition-[transform,border-color] duration-100 hover:-translate-y-0.5 hover:border-white/30 active:scale-[0.98]"
             title={t.contact.quack}
             aria-label={t.contact.quack}
           >
