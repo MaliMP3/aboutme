@@ -158,7 +158,7 @@ export const translations: Record<Locale, Dictionary> = {
       ],
     },
     profile: {
-      buildPrefix: "Eu desenvolvo",
+      buildPrefix: "Desenvolvimento de",
       builds: [
         "apps Android.",
         "apps iOS.",
@@ -376,7 +376,7 @@ export const translations: Record<Locale, Dictionary> = {
       ],
     },
     profile: {
-      buildPrefix: "I develop",
+      buildPrefix: "Development of",
       builds: [
         "Android apps.",
         "iOS apps.",
@@ -594,7 +594,7 @@ export const translations: Record<Locale, Dictionary> = {
       ],
     },
     profile: {
-      buildPrefix: "Desarrollo",
+      buildPrefix: "Desarrollo de",
       builds: [
         "apps Android.",
         "apps iOS.",
